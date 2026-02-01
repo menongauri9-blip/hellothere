@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💕</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffd6e8, #fbeaff);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 25px 20px;
+  border-radius: 25px;
+  text-align: center;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 15px 30px rgba(255, 105, 180, 0.25);
+  position: relative;
+  z-index: 10;
+}
+
+.card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 30px;
+  color: #c9186a;
+  line-height: 1.4;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#yes {
+  background: linear-gradient(135deg, #ff5fa2, #ff87c2);
+  color: white;
+  box-shadow: 0 8px 20px rgba(255, 95, 162, 0.4);
+}
+
+#yes:hover {
+  transform: scale(1.1);
+}
+
+#no {
+  background: #f1f1f1;
+  color: #555;
+}
+
+/* Celebration */
+#celebration {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#celebrationText {
+  font-size: 38px;
+  color: #ff2f92;
+  text-align: center;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px #fff, 0 0 20px #ff87c2;
+  animation: pop 0.6s ease forwards;
+}
+
+#stickerYes {
+  width: 160px;
+  max-width: 60vw;
+  border-radius: 25px;
+  animation: pop 0.6s ease forwards;
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  font-size: 20px;
+  animation: fall 2.5s ease-out forwards;
+}
+
+/* Heart + Sparkle Trail */
+.heart, .sparkle {
+  position: fixed;
+  pointer-events: none;
+  font-size: 20px;
+  animation: dreamyFloat 2.2s ease-out forwards;
+}
+
+.sparkle {
+  font-size: 16px;
+}
+
+@keyframes dreamyFloat {
+  from {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(-50%, -120px) scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Mobile tweaks */
+@media (max-width: 400px) {
+  .card h2 { font-size: 1.2rem; }
+  #celebrationText { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Question Card -->
+<div class="card" id="card">
+  <h2>
+    idk if you believe in this but sammy...<br>
+    will you be my valentine? 💘
+  </h2>
+  <div class="buttons">
+    <button id="yes">YES 🥺💗</button>
+    <button id="no">No 😐</button>
+  </div>
+</div>
+
+<!-- Celebration -->
+<div id="celebration">
+  <div id="celebrationText">OMG YAYYYYY 💕🥹✨</div>
+  <img id="stickerYes" src="stickerYes.jpg" alt="Valentine Sticker">
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const card = document.getElementById("card");
+const celebration = document.getElementById("celebration");
+
+let accepted = false;
+
+/* NO button escapes */
+function escapeNo() {
+  const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+  const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+  noBtn.style.position = "fixed";
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("mouseover", escapeNo);
+noBtn.addEventListener("click", escapeNo);
+noBtn.addEventListener("touchstart", escapeNo);
+
+/* YES button */
+yesBtn.addEventListener("click", () => {
+  accepted = true;
+  card.style.display = "none";
+  celebration.style.display = "flex";
+  chaos();
+  const chaosInterval = setInterval(chaos, 1200);
+  setTimeout(() => clearInterval(chaosInterval), 5000);
+});
+
+/* Confetti */
+function chaos() {
+  for (let i = 0; i < 30; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.innerHTML = ["💖","✨","🎀","💘"][Math.floor(Math.random() * 4)];
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.fontSize = (14 + Math.random() * 22) + "px";
+    c.style.animationDuration = (2 + Math.random() * 1.5) + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3000);
+  }
+}
+
+/* Heart → Sparkle cursor trail */
+document.addEventListener("mousemove", e => createTrail(e.clientX, e.clientY));
+document.addEventListener("touchmove", e => {
+  const t = e.touches[0];
+  createTrail(t.clientX, t.clientY);
+});
+
+function createTrail(x, y) {
+  const el = document.createElement("div");
+
+  if (!accepted) {
+    el.className = "heart";
+    el.innerHTML = ["💖","💗","💘","💕"][Math.floor(Math.random() * 4)];
+  } else {
+    el.className = "sparkle";
+    el.innerHTML = ["✨","🌟","💫"][Math.floor(Math.random() * 3)];
+  }
+
+  el.style.left = x + "px";
+  el.style.top = y + "px";
+
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2200);
+}
+</script>
+
+</body>
+</html>
